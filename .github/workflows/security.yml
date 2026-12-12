@@ -79,5 +79,9 @@ jobs:
           python-version: "3.12"
       - name: zizmor
         run: |
-          python -m pip install --upgrade pip pipx
-          pipx run zizmor --format plain .github/workflows
+          python -m pip install --upgrade pip
+          # zizmor ships as a wheel with the binary inside; pipx refuses to use
+          # the shared /opt/pipx cache on GitHub-hosted runners (pipx >= 1.21),
+          # which made this job fail on every run.
+          python -m pip install "zizmor==1.33.1"
+          zizmor --format plain .github/workflows
